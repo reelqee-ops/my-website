@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Website — Your Name</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <meta name="description" content="Simple responsive one-page website template" />
+  <style>
+    /* Small custom tweaks */
+    .hero-bg{background-image: linear-gradient(90deg, rgba(34,197,94,0.06), rgba(59,130,246,0.06));}
+  </style>
+</head>
+<body class="antialiased text-gray-800">
+  <!-- NAVBAR -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-extrabold text-green-600">YourBrand</a>
+      <nav class="hidden md:flex gap-6 items-center">
+        <a href="#home" class="hover:text-green-600">Home</a>
+        <a href="#about" class="hover:text-green-600">About</a>
+        <a href="#services" class="hover:text-green-600">Services</a>
+        <a href="#contact" class="hover:text-green-600">Contact</a>
+      </nav>
+      <button id="navToggle" class="md:hidden bg-gray-100 p-2 rounded">☰</button>
+    </div>
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4">
+      <a href="#home" class="block py-1">Home</a>
+      <a href="#about" class="block py-1">About</a>
+      <a href="#services" class="block py-1">Services</a>
+      <a href="#contact" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-bg py-20">
+    <div class="container mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Build something <span class="text-green-600">great</span> — quickly.</h1>
+        <p class="mt-4 text-gray-600">A simple, responsive one-page website template you can edit and use. Replace text, images and colors to match your brand.</p>
+        <div class="mt-6 flex gap-4">
+          <a href="#contact" class="px-6 py-3 bg-green-600 text-white rounded shadow">Get in touch</a>
+          <a href="#services" class="px-6 py-3 border border-gray-200 rounded">Our services</a>
+        </div>
+      </div>
+      <div class="flex justify-center md:justify-end">
+        <img alt="illustration" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcdef" class="rounded-lg shadow-lg w-full max-w-md">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold">About Us</h2>
+      <p class="mt-4 text-gray-600 max-w-2xl mx-auto">We create thoughtful digital experiences. This template is a starting point — add your content, tweak the colors, and you're ready to launch.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="bg-gray-50 py-16">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-bold text-center">Services</h3>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 bg-white rounded shadow">
+          <h4 class="font-semibold">Web Design</h4>
+          <p class="mt-2 text-gray-600">Clean, responsive designs focused on conversions.</p>
+        </div>
+        <div class="p-6 bg-white rounded shadow">
+          <h4 class="font-semibold">Branding</h4>
+          <p class="mt-2 text-gray-600">Logos, color systems and visual guidelines.</p>
+        </div>
+        <div class="p-6 bg-white rounded shadow">
+          <h4 class="font-semibold">SEO & Growth</h4>
+          <p class="mt-2 text-gray-600">Improve discoverability and grow organic traffic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-16">
+    <div class="container mx-auto px-4 max-w-xl">
+      <h3 class="text-2xl font-bold text-center">Contact Us</h3>
+      <form class="mt-6 space-y-4" onsubmit="handleSubmit(event)">
+        <div>
+          <label class="block text-sm font-medium">Name</label>
+          <input required class="w-full mt-1 p-3 border rounded" placeholder="Your name" id="name">
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Email</label>
+          <input required type="email" class="w-full mt-1 p-3 border rounded" placeholder="you@example.com" id="email">
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Message</label>
+          <textarea required class="w-full mt-1 p-3 border rounded" rows="4" id="message" placeholder="How can we help?"></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="px-6 py-3 bg-green-600 text-white rounded">Send message</button>
+        </div>
+        <p id="formStatus" class="text-sm text-center text-gray-600"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t py-6">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-600">© <span id="year"></span> YourBrand. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // small interactivity
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('navToggle').addEventListener('click', function(){
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    function handleSubmit(e){
+      e.preventDefault();
+      // since there's no backend, we simulate sending
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Thanks — your message was recorded (demo).';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
